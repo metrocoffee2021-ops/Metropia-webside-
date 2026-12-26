@@ -425,6 +425,7 @@
     text-align: center; position: relative;
   }
   .promo-banner strong { font-weight: 700; }
+  .promo-banner a { color: inherit; }
   .promo-close {
     position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
     background: none; border: none; color: var(--white);
@@ -866,6 +867,90 @@
     .menu-row .prices .soldout-toggle { grid-column: 1 / -1; }
   }
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CafeOrCoffeeShop",
+   "@id": "https://metropia.uz/#branch-1",
+   "name": "Metropia Coffee",
+   "url": "https://metropia.uz/",
+   "image": "https://metropia.uz/og-image.jpg",
+   "telephone": "+998909377767",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Kichik halqa yo'li, 87",
+    "addressLocality": "Tashkent",
+    "addressCountry": "UZ"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 41.2711344,
+    "longitude": 69.2643661
+   },
+   "hasMenu": "https://metropia.uz/#menu",
+   "hasMap": "https://yandex.uz/maps/-/CXtGe2nZ",
+   "openingHoursSpecification": [
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+     ],
+     "opens": "08:00",
+     "closes": "20:00"
+    }
+   ]
+  },
+  {
+   "@type": "CafeOrCoffeeShop",
+   "@id": "https://metropia.uz/#branch-2",
+   "name": "Metropia Coffee",
+   "url": "https://metropia.uz/",
+   "image": "https://metropia.uz/og-image.jpg",
+   "telephone": "+998909377767",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Sayram 5-tor ko'chasi, 4A",
+    "addressLocality": "Tashkent",
+    "addressCountry": "UZ"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 41.3292041,
+    "longitude": 69.3226698
+   },
+   "hasMenu": "https://metropia.uz/#menu",
+   "hasMap": "https://yandex.uz/maps/-/CXtGiPkb",
+   "openingHoursSpecification": [
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+     ],
+     "opens": "09:00",
+     "closes": "20:00"
+    },
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": "Saturday",
+     "opens": "10:00",
+     "closes": "19:00"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -895,7 +980,7 @@
 </header>
 
 <div class="promo-banner" id="promoBanner">
-  <span data-i18n="promo_text" data-edit="1">&#128293; <strong>Yangi:</strong> Bu hafta sinab ko'ring &mdash; tafsilotlar Instagram'da!</span>
+  <span data-i18n="promo_text" data-edit="1">&#128205; <a href="#order">Toshkentda 2 ta filial &mdash; manzil va ish vaqti</a></span>
   <button class="promo-close" id="promoCloseBtn" aria-label="Close">&times;</button>
 </div>
 
@@ -1290,7 +1375,7 @@
       order_ahead_heading: "Oldindan buyurtma bering",
       order_ahead_p: "Navbatda turmang. To'liq menyu, MetroPoints va olib ketish vaqti &mdash; hammasi Telegramda.",
       qr_label: "Telefoningiz bilan skanerlang va botni oching",
-      promo_text: "🔥 <strong>Yangi:</strong> Bu hafta sinab ko'ring &mdash; tafsilotlar Instagram'da!",
+      promo_text: "&#128205; <a href=\"#order\">Toshkentda 2 ta filial &mdash; manzil va ish vaqti</a>",
       testimonials_heading: "Mijozlarimiz aytadi",
       testimonials_subhead: "Google va Yandex xaritalaridagi mijoz sharhlari.",
       mark_sold_out: "Sotilgan deb belgilash", mark_available: "Mavjud deb belgilash",
@@ -1340,7 +1425,7 @@
       order_ahead_heading: "Закажите заранее",
       order_ahead_p: "Пропустите очередь. Полное меню, MetroPoints и время самовывоза &mdash; всё в Telegram.",
       qr_label: "Отсканируйте телефоном, чтобы открыть бота",
-      promo_text: "🔥 <strong>Новинка:</strong> Попробуйте на этой неделе &mdash; подробности в Instagram!",
+      promo_text: "&#128205; <a href=\"#order\">Два филиала в Ташкенте &mdash; адреса и часы работы</a>",
       testimonials_heading: "Отзывы наших гостей",
       testimonials_subhead: "Отзывы гостей из Google и Яндекс Карт.",
       mark_sold_out: "Отметить как распродано", mark_available: "Отметить как в наличии",
@@ -1390,7 +1475,7 @@
       order_ahead_heading: "Order Ahead",
       order_ahead_p: "Skip the counter. Full menu, MetroPoints, and pickup times &mdash; all inside Telegram.",
       qr_label: "Scan with your phone to open the bot",
-      promo_text: "🔥 <strong>New:</strong> Try it this week &mdash; details on Instagram!",
+      promo_text: "&#128205; <a href=\"#order\">Two branches in Tashkent &mdash; addresses and hours</a>",
       testimonials_heading: "What Customers Say",
       testimonials_subhead: "Guest reviews from Google and Yandex Maps.",
       mark_sold_out: "Mark Sold Out", mark_available: "Mark Available",
