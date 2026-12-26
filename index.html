@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -808,8 +808,15 @@
     .testimonial-card:last-child { border-bottom: none; }
     .promo-banner { font-size: 12px; padding: 12px 48px 12px 20px; }
   }
+  .status-badge { align-self: flex-start; }
+  body:not(.edit-mode) .is-placeholder { display: none; }
+
   @media (max-width: 480px) {
-    .lang-switch { display: none; }
+    nav { padding-left: 16px; padding-right: 16px; }
+    .logo img { height: 26px; }
+    .nav-right .nav-cta { display: none; }
+    .lang-switch { margin-right: 4px; }
+    .lang-btn { padding: 10px 11px; }
     .cart-panel { max-height: 60vh; }
   }
 </style>
@@ -1663,12 +1670,53 @@
     }
   });
 
+  /* The prices shown on the page are the source of truth for the cart,
+     so a price edited in admin is also the price in the order. */
+  function readRowPrices(row) {
+    var temps = [];
+    if (row.querySelector('.temp-badge.hot')) temps.push('hot');
+    if (row.querySelector('.temp-badge.cold')) temps.push('cold');
+    var data = {}, found = false;
+    row.querySelectorAll('.prices > div').forEach(function(line) {
+      var sizeEl = line.querySelector('.size');
+      if (!sizeEl) return;
+      var size = sizeEl.textContent.trim();
+      var values = line.textContent.replace(sizeEl.textContent, '').split('/')
+        .map(function(v) { return parseInt(v.replace(/\D/g, ''), 10); });
+      temps.forEach(function(temp, i) {
+        var price = values[i] || values[0];
+        if (!price) return;
+        data[temp] = data[temp] || {};
+        data[temp][size] = price;
+        found = true;
+      });
+    });
+    return found ? data : null;
+  }
+
+  /* Hide the story and review blocks while they still hold [placeholder] text. */
+  function markPlaceholders() {
+    function unfilled(el) { return !el || el.textContent.trim().charAt(0) === '['; }
+    var story = document.querySelector('.story-section');
+    story.classList.toggle('is-placeholder', unfilled(story.querySelector('.story-copy p')));
+    var real = 0;
+    document.querySelectorAll('.testimonial-card').forEach(function(card) {
+      var empty = unfilled(card.querySelector('.testimonial-quote'));
+      card.classList.toggle('is-placeholder', empty);
+      if (!empty) real++;
+    });
+    document.querySelector('.testimonials-section').classList.toggle('is-placeholder', real === 0);
+    document.querySelector('.testimonials-section .section-head p').classList.add('is-placeholder');
+  }
+  markPlaceholders();
+
   document.querySelectorAll('.add-btn').forEach(function(btn) {
     btn.addEventListener('click', function(e) {
       e.stopPropagation();
       var name = btn.getAttribute('data-name');
-      var data = MENU_DATA[name];
+      var data = readRowPrices(btn.closest('.menu-row')) || MENU_DATA[name];
       if (!data) return;
+      MENU_DATA[name] = data;
       var temps = Object.keys(data);
       var firstTemp = temps[0];
       var sizes = Object.keys(data[firstTemp]);
