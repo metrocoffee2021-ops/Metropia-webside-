@@ -829,6 +829,42 @@
     .lang-btn { padding: 10px 11px; }
     .cart-panel { max-height: 60vh; }
   }
+
+  /* PHONE: bottom action bar, sticky menu tabs, compact drink rows */
+  .action-bar { display: none; }
+  @media (max-width: 900px) {
+    body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+    .action-bar {
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 990;
+      background: var(--white); border-top: 3px solid var(--black);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .action-bar a {
+      display: flex; align-items: center; justify-content: center; min-height: 58px;
+      font-weight: 700; font-size: 14px; color: var(--black); text-decoration: none;
+      border-right: 2px solid var(--black);
+    }
+    .action-bar a:last-child { border-right: none; }
+    .action-bar a.primary { background: #c41d15; color: var(--white); }
+    .cart-fab { bottom: calc(76px + env(safe-area-inset-bottom)); }
+    .cart-panel { bottom: calc(76px + env(safe-area-inset-bottom)); }
+    .to-top { bottom: calc(76px + env(safe-area-inset-bottom)); }
+    .edit-toolbar { bottom: 80px; }
+    .menu-tabs { position: sticky; top: var(--header-h, 74px); z-index: 40; background: var(--white); flex-wrap: nowrap; }
+    .menu-tabs.reveal { opacity: 1; transform: none; }
+    .menu-tab { padding: 12px 6px; min-height: 48px; }
+    .menu-row { padding: 10px 16px; gap: 10px; }
+    .menu-row > div:first-child { min-width: 0; }
+    .menu-row .name { font-size: 15px; line-height: 1.3; }
+    .menu-row .temps { margin-top: 4px; }
+    .menu-row .temps:has(.hot):has(.cold) { display: none; }
+    .menu-row .prices { display: grid; grid-template-columns: auto auto auto; column-gap: 8px; align-items: center; font-size: 12px; }
+    .menu-row .prices > div { grid-column: 1; margin-bottom: 0; }
+    .menu-row .prices .add-btn { grid-column: 2; grid-row: 1 / span 3; width: 40px; height: 44px; }
+    .menu-row .prices .fav-btn { grid-column: 3; grid-row: 1 / span 3; width: 40px; height: 44px; margin-left: -8px; }
+    .menu-row .prices .soldout-toggle { grid-column: 1 / -1; }
+  }
 </style>
 </head>
 <body>
@@ -1179,8 +1215,14 @@
   </div>
 </footer>
 
+<div class="action-bar" role="navigation" aria-label="Quick actions">
+  <a class="primary" href="https://t.me/Metropia_bot" target="_blank" rel="noopener" data-i18n="bar_order">Buyurtma</a>
+  <a href="tel:+998909377767" data-i18n="bar_call">Qo'ng'iroq</a>
+  <a href="#order" data-i18n="bar_map">Manzil</a>
+</div>
+
 <button class="cart-fab empty" id="cartFab">
-  <span data-i18n="cart_label">Buyurtma</span>
+  <span data-i18n="cart_label">Savat</span>
   <span class="count" id="cartCount">0</span>
 </button>
 <div class="cart-panel" id="cartPanel">
@@ -1241,7 +1283,7 @@
       price_label_medium: "O'rta",
       gallery_street: "KO'CHADA", gallery_togo: "OLIB KETISH", gallery_desk: "TANAFFUS PAYTI",
       gallery_lineup: "TO'PLAM", gallery_fresh: "YANGI TAYYORLANGAN",
-      order_visit: "Bizga keling",
+      order_visit: "Bizga keling", bar_order: "Buyurtma", bar_call: "Qo'ng'iroq", bar_map: "Manzil",
       branch_a: "Kichik halqa yo'li, 87", branch_b: "Sayram ko'chasi, 5-tor ko'cha, 4A (Mirzo Ulug'bek)", days_monsat: "Dush &ndash; Shanba", closed_day: "Yopiq",
       hours_weekday: "Dush &ndash; Juma", hours_sat: "Shanba", hours_sun: "Yakshanba",
       order_note: "Toshkent, O'zbekiston &mdash; aniq manzilni Instagram va botimizdan bilib olishingiz mumkin.",
@@ -1266,7 +1308,7 @@
       faq_a3: "Har bir xariddan ball to'planadi va keyingi buyurtmalaringizga chegirma sifatida ishlatishingiz mumkin. Tug'ilgan kuningizda maxsus sovg'a ham bor.",
       faq_q4: "Yetkazib berish bormi?",
       faq_a4: "Hozircha faqat olib ketish xizmati mavjud. Yetkazib berish tez orada qo'shiladi &mdash; yangiliklardan xabardor bo'lish uchun Instagram'imizga obuna bo'ling.",
-      cart_label: "Buyurtma", cart_title: "Buyurtmangiz",
+      cart_label: "Savat", cart_title: "Buyurtmangiz",
       cart_empty: "Hali hech narsa tanlanmagan. Menyudagi + tugmasini bosing.",
       cart_total: "Jami", cart_send: "Telegramda yuborish", currency_label: "so'm"
     },
@@ -1291,7 +1333,7 @@
       price_label_medium: "Средний",
       gallery_street: "НА УЛИЦЕ", gallery_togo: "С СОБОЙ", gallery_desk: "ПЕРЕРЫВ",
       gallery_lineup: "ЛИНЕЙКА", gallery_fresh: "СВЕЖИЙ ЗАМЕС",
-      order_visit: "Приходите к нам",
+      order_visit: "Приходите к нам", bar_order: "Заказать", bar_call: "Позвонить", bar_map: "Адреса",
       branch_a: "Малая кольцевая дорога, 87", branch_b: "ул. Сайрам, 5-й проезд, 4A (Мирзо-Улугбек)", days_monsat: "Пн &ndash; Сб", closed_day: "Закрыто",
       hours_weekday: "Пн &ndash; Пт", hours_sat: "Суббота", hours_sun: "Воскресенье",
       order_note: "Ташкент, Узбекистан &mdash; точный адрес смотрите в Instagram и боте.",
@@ -1316,7 +1358,7 @@
       faq_a3: "За каждую покупку начисляются баллы, которые можно использовать как скидку на следующий заказ. А в день рождения вас ждёт особый подарок.",
       faq_q4: "Есть ли доставка?",
       faq_a4: "Пока доступен только самовывоз. Доставку добавим совсем скоро &mdash; следите за новостями в нашем Instagram.",
-      cart_label: "Заказ", cart_title: "Ваш заказ",
+      cart_label: "Корзина", cart_title: "Ваш заказ",
       cart_empty: "Пока ничего не выбрано. Нажмите + рядом с напитком в меню.",
       cart_total: "Итого", cart_send: "Отправить в Telegram", currency_label: "сум"
     },
@@ -1341,7 +1383,7 @@
       price_label_medium: "Medium",
       gallery_street: "STREET SIDE", gallery_togo: "TO GO", gallery_desk: "DESK BREAK",
       gallery_lineup: "THE LINE-UP", gallery_fresh: "FRESH BATCH",
-      order_visit: "Visit Us",
+      order_visit: "Visit Us", bar_order: "Order", bar_call: "Call", bar_map: "Map",
       branch_a: "87 Kichik Halqa Yuli", branch_b: "4A, 5th Passage, Sayram Street (Mirzo Ulugbek)", days_monsat: "Mon &ndash; Sat", closed_day: "Closed",
       hours_weekday: "Mon &ndash; Fri", hours_sat: "Saturday", hours_sun: "Sunday",
       order_note: "Tashkent, Uzbekistan &mdash; exact address on Instagram &amp; the bot.",
@@ -1366,7 +1408,7 @@
       faq_a3: "You earn points on every purchase that count toward a discount on your next order, plus a birthday treat once a year.",
       faq_q4: "Do you deliver?",
       faq_a4: "Pickup only for now. Delivery is coming soon &mdash; follow our Instagram for the announcement.",
-      cart_label: "Order", cart_title: "Your Order",
+      cart_label: "Cart", cart_title: "Your Order",
       cart_empty: "Nothing selected yet. Tap + next to any drink in the menu.",
       cart_total: "Total", cart_send: "Send via Telegram", currency_label: "UZS"
     }
@@ -1901,6 +1943,13 @@
     key.innerHTML = '<span class="h" data-i18n="hot">Issiq</span> / <span class="c" data-i18n="cold">Sovuq</span>';
     prices.insertBefore(key, prices.firstChild);
   });
+
+  /* Menu tabs stick just under the header, whatever its height. */
+  function setHeaderHeight() {
+    document.documentElement.style.setProperty('--header-h', document.querySelector('header').offsetHeight + 'px');
+  }
+  setHeaderHeight();
+  window.addEventListener('resize', setHeaderHeight);
 
   var savedLang = null;
   try { savedLang = localStorage.getItem('metropia_lang'); } catch (e) {}
