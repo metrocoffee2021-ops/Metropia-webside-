@@ -818,6 +818,7 @@
   .map-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
   .map-links a, .branch-phone a { display: inline-block; min-height: 44px; padding: 10px 16px; border: 2px solid var(--black); background: var(--white); color: var(--black); font-weight: 600; font-size: 14px; text-decoration: none; }
   .branch-phone { margin-top: 24px !important; }
+  .testimonial-name a { color: inherit; display: inline-block; padding: 10px 0; }
   .price-key .h { color: #c41d15; } .price-key .c { color: #0870aa; }
 
   @media (max-width: 480px) {
@@ -1081,24 +1082,21 @@
   <div class="section-head reveal">
     <div class="wrap">
       <h2 class="display" data-i18n="testimonials_heading">Mijozlarimiz aytadi</h2>
-      <p class="mono" data-i18n="testimonials_subhead">Admin: haqiqiy sharhlar bilan almashtiring (admin.html orqali tahrirlang).</p>
+      <p class="mono" data-i18n="testimonials_subhead">Google va Yandex xaritalaridagi mijoz sharhlari.</p>
     </div>
   </div>
   <div class="testimonials-grid">
     <div class="testimonial-card reveal">
-      <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-      <div class="testimonial-quote" data-edit="1">[Haqiqiy mijoz sharhini shu yerga qo'ying]</div>
-      <div class="testimonial-name" data-edit="1">&mdash; Mijoz ismi</div>
+      <div class="testimonial-quote" lang="uz" data-edit="1">Yoqimli va unutilmas ta’m 🤍 Rich taste, smooth vibe — must try!</div>
+      <div class="testimonial-name">&mdash; Bonuxon B., <a href="https://yandex.uz/maps/-/CXtGiPkb" target="_blank" rel="noopener">Yandex Maps</a></div>
     </div>
     <div class="testimonial-card reveal">
-      <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-      <div class="testimonial-quote" data-edit="1">[Haqiqiy mijoz sharhini shu yerga qo'ying]</div>
-      <div class="testimonial-name" data-edit="1">&mdash; Mijoz ismi</div>
+      <div class="testimonial-quote" lang="ru" data-edit="1">вкусный кофе, хороший бариста Всё аккуратно и быстро приготовил кофе с собой Впрочем 10/10</div>
+      <div class="testimonial-name">&mdash; Азиз У., <a href="https://yandex.uz/maps/-/CXtGiPkb" target="_blank" rel="noopener">Yandex Maps</a></div>
     </div>
     <div class="testimonial-card reveal">
-      <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-      <div class="testimonial-quote" data-edit="1">[Haqiqiy mijoz sharhini shu yerga qo'ying]</div>
-      <div class="testimonial-name" data-edit="1">&mdash; Mijoz ismi</div>
+      <div class="testimonial-quote" lang="en" data-edit="1">From its convenient location near the airport to the excellent coffee, friendly service, and comfortable seating—highly recommended!</div>
+      <div class="testimonial-name">&mdash; <a href="https://www.google.com/maps/search/?api=1&amp;query=Metropia+Coffee&amp;query_place_id=ChIJlzZZQraLrjgRFNmayjJMlj4" target="_blank" rel="noopener">Google Maps</a></div>
     </div>
   </div>
 </section>
@@ -1258,7 +1256,7 @@
       qr_label: "Telefoningiz bilan skanerlang va botni oching",
       promo_text: "🔥 <strong>Yangi:</strong> Bu hafta sinab ko'ring &mdash; tafsilotlar Instagram'da!",
       testimonials_heading: "Mijozlarimiz aytadi",
-      testimonials_subhead: "Admin: haqiqiy sharhlar bilan almashtiring (admin.html orqali tahrirlang).",
+      testimonials_subhead: "Google va Yandex xaritalaridagi mijoz sharhlari.",
       mark_sold_out: "Sotilgan deb belgilash", mark_available: "Mavjud deb belgilash",
       story_eyebrow: "BIZNING TARIX", story_heading: "Nega Metropia?",
       vp_temp_label: "Harorat", vp_size_label: "Hajm", vp_add: "Qo'shish",
@@ -1308,7 +1306,7 @@
       qr_label: "Отсканируйте телефоном, чтобы открыть бота",
       promo_text: "🔥 <strong>Новинка:</strong> Попробуйте на этой неделе &mdash; подробности в Instagram!",
       testimonials_heading: "Отзывы наших гостей",
-      testimonials_subhead: "Админ: замените на настоящие отзывы (редактируется через admin.html).",
+      testimonials_subhead: "Отзывы гостей из Google и Яндекс Карт.",
       mark_sold_out: "Отметить как распродано", mark_available: "Отметить как в наличии",
       story_eyebrow: "НАША ИСТОРИЯ", story_heading: "Почему Metropia?",
       vp_temp_label: "Температура", vp_size_label: "Объём", vp_add: "Добавить",
@@ -1358,7 +1356,7 @@
       qr_label: "Scan with your phone to open the bot",
       promo_text: "🔥 <strong>New:</strong> Try it this week &mdash; details on Instagram!",
       testimonials_heading: "What Customers Say",
-      testimonials_subhead: "Admin: replace with real reviews (editable via admin.html).",
+      testimonials_subhead: "Guest reviews from Google and Yandex Maps.",
       mark_sold_out: "Mark Sold Out", mark_available: "Mark Available",
       story_eyebrow: "OUR STORY", story_heading: "Why Metropia?",
       vp_temp_label: "Temperature", vp_size_label: "Size", vp_add: "Add",
@@ -1750,7 +1748,6 @@
       if (!empty) real++;
     });
     document.querySelector('.testimonials-section').classList.toggle('is-placeholder', real === 0);
-    document.querySelector('.testimonials-section .section-head p').classList.add('is-placeholder');
   }
   markPlaceholders();
 
