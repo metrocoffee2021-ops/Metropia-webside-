@@ -811,6 +811,13 @@
   .status-badge { align-self: flex-start; }
   body:not(.edit-mode) .is-placeholder, body:not(.edit-mode) .is-off { display: none; }
   .menu-row .prices .price-key { font-size: 11px; color: var(--grey); }
+  .branch { margin-top: 30px; }
+  .branch h4 { font-size: 16px; }
+  .branch .status-badge { margin-top: 10px; }
+  .branch .hours-row:first-of-type { margin-top: 10px; }
+  .map-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .map-links a, .branch-phone a { display: inline-block; min-height: 44px; padding: 10px 16px; border: 2px solid var(--black); background: var(--white); color: var(--black); font-weight: 600; font-size: 14px; text-decoration: none; }
+  .branch-phone { margin-top: 24px !important; }
   .price-key .h { color: #c41d15; } .price-key .c { color: #0870aa; }
 
   @media (max-width: 480px) {
@@ -1100,10 +1107,28 @@
   <div class="order-grid">
     <div class="order-col reveal">
       <h3 data-i18n="order_visit">Bizga keling</h3>
-      <div class="hours-row"><span data-i18n="hours_weekday">Dush &ndash; Juma</span><span data-edit="1">7:00 &ndash; 20:00</span></div>
-      <div class="hours-row"><span data-i18n="hours_sat">Shanba</span><span data-edit="1">8:00 &ndash; 20:00</span></div>
-      <div class="hours-row"><span data-i18n="hours_sun">Yakshanba</span><span data-edit="1">9:00 &ndash; 18:00</span></div>
-      <p style="margin-top:24px;" data-i18n="order_note">Toshkent, O'zbekiston &mdash; aniq manzilni Instagram va botimizdan bilib olishingiz mumkin.</p>
+      <div class="branch" data-branch="0">
+        <h4 data-i18n="branch_a">Abdulla Qahhor ko'chasi, 150A</h4>
+        <div class="status-badge branch-status"><span class="dot"></span><span class="branch-status-text">Hozir ochiq</span></div>
+        <div class="hours-row"><span data-i18n="days_monsat">Dush &ndash; Shanba</span><span data-edit="1">8:00 &ndash; 20:00</span></div>
+        <div class="hours-row"><span data-i18n="hours_sun">Yakshanba</span><span data-i18n="closed_day">Yopiq</span></div>
+        <div class="map-links">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Metropia+Coffee&amp;query_place_id=ChIJlzZZQraLrjgRFNmayjJMlj4" target="_blank" rel="noopener">Google Maps</a>
+          <a href="https://yandex.uz/maps/?pt=69.2643661,41.2711344&amp;z=17&amp;l=map" target="_blank" rel="noopener">Yandex Maps</a>
+        </div>
+      </div>
+      <div class="branch" data-branch="1">
+        <h4 data-i18n="branch_b">Sayram ko'chasi, 5-tor ko'cha, 4A (Mirzo Ulug'bek)</h4>
+        <div class="status-badge branch-status"><span class="dot"></span><span class="branch-status-text">Hozir ochiq</span></div>
+        <div class="hours-row"><span data-i18n="hours_weekday">Dush &ndash; Juma</span><span data-edit="1">9:00 &ndash; 20:00</span></div>
+        <div class="hours-row"><span data-i18n="hours_sat">Shanba</span><span data-edit="1">10:00 &ndash; 19:00</span></div>
+        <div class="hours-row"><span data-i18n="hours_sun">Yakshanba</span><span data-i18n="closed_day">Yopiq</span></div>
+        <div class="map-links">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Metropia+Coffee&amp;query_place_id=ChIJCVWGXeL1rjgR2fMD1ZYtDc4" target="_blank" rel="noopener">Google Maps</a>
+          <a href="https://yandex.uz/maps/?pt=69.3226698,41.3292041&amp;z=17&amp;l=map" target="_blank" rel="noopener">Yandex Maps</a>
+        </div>
+      </div>
+      <p class="branch-phone"><a href="tel:+998909377767">+998 90 937 77 67</a></p>
     </div>
     <div class="order-col reveal">
       <h3 data-i18n="order_ahead_heading">Oldindan buyurtma bering</h3>
@@ -1219,6 +1244,7 @@
       gallery_street: "KO'CHADA", gallery_togo: "OLIB KETISH", gallery_desk: "TANAFFUS PAYTI",
       gallery_lineup: "TO'PLAM", gallery_fresh: "YANGI TAYYORLANGAN",
       order_visit: "Bizga keling",
+      branch_a: "Abdulla Qahhor ko'chasi, 150A", branch_b: "Sayram ko'chasi, 5-tor ko'cha, 4A (Mirzo Ulug'bek)", days_monsat: "Dush &ndash; Shanba", closed_day: "Yopiq",
       hours_weekday: "Dush &ndash; Juma", hours_sat: "Shanba", hours_sun: "Yakshanba",
       order_note: "Toshkent, O'zbekiston &mdash; aniq manzilni Instagram va botimizdan bilib olishingiz mumkin.",
       order_ahead_heading: "Oldindan buyurtma bering",
@@ -1268,6 +1294,7 @@
       gallery_street: "НА УЛИЦЕ", gallery_togo: "С СОБОЙ", gallery_desk: "ПЕРЕРЫВ",
       gallery_lineup: "ЛИНЕЙКА", gallery_fresh: "СВЕЖИЙ ЗАМЕС",
       order_visit: "Приходите к нам",
+      branch_a: "ул. Абдуллы Каххара, 150A", branch_b: "ул. Сайрам, 5-й проезд, 4A (Мирзо-Улугбек)", days_monsat: "Пн &ndash; Сб", closed_day: "Закрыто",
       hours_weekday: "Пн &ndash; Пт", hours_sat: "Суббота", hours_sun: "Воскресенье",
       order_note: "Ташкент, Узбекистан &mdash; точный адрес смотрите в Instagram и боте.",
       order_ahead_heading: "Закажите заранее",
@@ -1317,6 +1344,7 @@
       gallery_street: "STREET SIDE", gallery_togo: "TO GO", gallery_desk: "DESK BREAK",
       gallery_lineup: "THE LINE-UP", gallery_fresh: "FRESH BATCH",
       order_visit: "Visit Us",
+      branch_a: "150A Abdulla Qahhor Street", branch_b: "4A, 5th Passage, Sayram Street (Mirzo Ulugbek)", days_monsat: "Mon &ndash; Sat", closed_day: "Closed",
       hours_weekday: "Mon &ndash; Fri", hours_sat: "Saturday", hours_sun: "Sunday",
       order_note: "Tashkent, Uzbekistan &mdash; exact address on Instagram &amp; the bot.",
       order_ahead_heading: "Order Ahead",
@@ -1421,13 +1449,22 @@
     var tashkent = new Date(utc + (5 * 3600000));
     var day = tashkent.getDay(); // 0 Sun .. 6 Sat
     var hour = tashkent.getHours() + tashkent.getMinutes() / 60;
-    var openNow = false;
-    if (day >= 1 && day <= 5) { openNow = hour >= 7 && hour < 20; }
-    else if (day === 6) { openNow = hour >= 8 && hour < 20; }
-    else { openNow = hour >= 9 && hour < 18; }
-    badge.classList.toggle('closed', !openNow);
+    function isOpen(week, sat) {
+      if (day === 0) return false;
+      var h = day === 6 ? sat : week;
+      return hour >= h[0] && hour < h[1];
+    }
+    // Same order as the branches on the page.
+    var open = [isOpen([8, 20], [8, 20]), isOpen([9, 20], [10, 19])];
     var t = translations[currentLang] || translations.uz;
+    var openNow = open[0] || open[1];
+    badge.classList.toggle('closed', !openNow);
     text.textContent = openNow ? t.status_open : t.status_closed;
+    document.querySelectorAll('.branch').forEach(function(el) {
+      var isUp = open[el.getAttribute('data-branch')];
+      el.querySelector('.branch-status').classList.toggle('closed', !isUp);
+      el.querySelector('.branch-status-text').textContent = isUp ? t.status_open : t.status_closed;
+    });
   }
   updateOpenStatus();
   setInterval(updateOpenStatus, 60000);
